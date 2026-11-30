@@ -51,11 +51,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Com_Open`** | `Com_Open` | 設定された COM ポートをオープンし非同期受信監視を開始 | [詳細説明](./Manual/Comm/Com_Open.Md) |
+| **`Com_Open`** | `Com_Open, "[PortName]", "[BaudRate]", "[Parity]", "[DataBits]", "[StopBits]"` *(全引数省略可・最大 5 引数)* | 設定された COM ポートをオープンし非同期受信監視を開始（引数指定時は個別条件でオーバーライド） | [詳細説明](./Manual/Comm/Com_Open.Md) |
 | **`Com_Close`** | `Com_Close` | オープン中の COM ポートを安全に切断・リソース解放 | [詳細説明](./Manual/Comm/Com_Close.Md) |
-| **`Com_Mode`** | `Com_Mode, "[設定値]", "[フロー]", "[デリミタ]", "[モード]"` | 通信条件（ボーレート・パリティ等）や送受信モードの動的変更 | [詳細説明](./Manual/Comm/Com_Mode.Md) |
+| **`Com_Mode`** | `Com_Mode, "[設定値]", "[フロー]", "[デリミタ]", "[モード]", "[エコー]"` | 通信条件（ボーレート・パリティ等）・送受信モード・ローカルエコーの動的変更 | [詳細説明](./Manual/Comm/Com_Mode.Md) |
 | **`Com_Send`** | `Com_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](./Manual/Comm/Com_Send.Md) |
-| **`Com_SendFile`** | `Com_SendFile, "<ファイルパス>", "[ダイアログ表示有無]"` | 外部テキストファイルを読み込み行単位で順次送信 | [詳細説明](./Manual/Comm/Com_SendFile.Md) |
+| **`Com_SendFile`** | `Com_SendFile, "<ファイルパス>", "[WaitPromptMode: WaitPrompt / NoWait]", "[ClearError]"` | 外部テキストファイルを読み込み行単位で順次送信 | [詳細説明](./Manual/Comm/Com_SendFile.Md) |
 | **`Com_WaitPrompt`** | `Com_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](./Manual/Comm/Com_WaitPrompt.Md) |
 
 ---
@@ -93,7 +93,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 1. **Microsoft Excel** および **Term** をすべて終了します。
 2. ダウンロードした **`TermAddIn_Comm_Setup.zip`** を展開し、 **`TermAnalysis.Comm/`** フォルダ内の **`setup.exe`** （または **`TermAnalysis.Comm.Setup.msi`** ）を実行します。
    * ※ 管理者権限（UAC 承認）が必要です。
-   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Comm\` へ導入されます。
+   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\Comm\` へ導入されます。
 3. インストール完了後、Excel（または `Term.exe`）を起動し、メイン画面の **`[通信モード]`** メニューから **`RS-232C`** が選択できることを確認します。
 
 ### アンインストール手順
@@ -122,11 +122,14 @@ Excel シート上での典型的なシリアル通信・対話シーケンス�
 ,SEQUENCE, 080, Exit
 ```
 
-### 同梱サンプルマクロ・AI自動生成プロンプト集
-COM ポートシリアル通信の全 6 コマンド（通信条件設定・プロンプト同期・エコー除去測定値抽出・任意コマンド送受信・外部設定ファイル一括送信・切断）に対応した動作確認用マクロスクリプト（CSV）および AI 自動生成プロンプトが **`Sample/Comm/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Comm\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+### 同梱サンプルマクロ・実行用ブック・シミュレータ設定・AI自動生成プロンプト集
+COM ポートシリアル通信の全 6 コマンド（通信条件設定・プロンプト同期・エコー除去測定値抽出・任意コマンド送受信・外部設定ファイル一括送信・切断）に対応した動作確認用サンプル一式（計 5 ファイル）が **`Sample/Comm/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\Comm\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 * **[`Sample/Comm/Comm.csv`](./Sample/Comm/Comm.csv)**: COM ポート シリアル対話通信制御 汎用マクロスクリプトサンプル
+* **[`Sample/Comm/Comm.xlsx`](./Sample/Comm/Comm.xlsx)**: 動作確認用 Excel シーケンスワークブック（`使い方` ガイドシート・`Sheet1` 実行シート収録）
+* **[`Sample/Comm/Comm.temu.xml`](./Sample/Comm/Comm.temu.xml)**: `TermEmulator` 用 仮想 COM 対向デバイス設定プロファイル（`COM10 / 9600bps / 8N1`）
 * **[`Sample/Comm/Comm_prompt.md`](./Sample/Comm/Comm_prompt.md)**: COM ポート シリアル通信用マクロスクリプト AI 自動生成プロンプト
+* **[`Sample/Comm/config/serial_init.txt`](./Sample/Comm/config/serial_init.txt)**: `COM_BATCH_SEND`（`Com_SendFile`）動作確認用の初期設定コマンド一括送信テキスト
 
 ---
 
@@ -144,7 +147,7 @@ COM ポートシリアル通信の全 6 コマンド（通信条件設定・プ�
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,000** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=comm) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_Comm.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_Comm.License`（設定ファイル `Setting.xml` と同階層）
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_Comm.License`（デスクトップ上の `Monaca` フォルダ内の `License` フォルダへ配置。フォルダが無い場合は新規作成してください。従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識されます）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---
