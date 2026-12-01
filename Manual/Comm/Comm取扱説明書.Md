@@ -1,7 +1,7 @@
 ﻿# Comm（RS-232C / UART シリアル通信）アドイン取扱説明書
 
-👉 [← TermAddIn_Comm 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_Comm 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
@@ -70,7 +70,7 @@ RS-232C（UART）では、1 文字ごとに以下の「枠組み」で電気信�
 
 メイン画面で **`RS-232C`** モードを選択しているときに表示され、[`Com_Open`](./Com_Open.Md) 等のシリアル通信条件を設定します（`Comm` セクションへ保存）。
 
-※ 画面全体の構成および「コマンド集」タブの共通操作・`[OK]` 1 タブ保存ルールについては、[プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) を参照してください。
+※ 画面全体の構成および「コマンド集」タブの共通操作・`[OK]` 1 タブ保存ルールについては、[プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) を参照してください。
 
 | 項目名 | 設定値・範囲（既定値） | 詳しい意味と設定のポイント |
 | :--- | :--- | :--- |
@@ -92,7 +92,7 @@ RS-232C（UART）では、1 文字ごとに以下の「枠組み」で電気信�
 
 ## 3. 実機なしテスト（`c2c` / `TermEmulator` 仮想 COM 連携）
 
-![図2: c2c 仮想 COM ペアと TermAddIn（通信ポートタブ）の連携イメージ](https://github.com/Monaca-App/c2c/blob/main/Manual/images/c2c_termaddin_workflow.svg)
+![図2: c2c 仮想 COM ペアと TermAddIn（通信ポートタブ）の連携イメージ](https://github.com/Monaca-App/c2c/raw/main/Manual/images/c2c_termaddin_workflow.svg)
 
 * **[c2c](https://github.com/Monaca-App/c2c/blob/main/Manual/c2c操作説明書.Md)** （ドライバ不要仮想ヌルモデム）で作成した仮想 COM ペア（例: `COM10 ⇔ COM11`）、または **[TermEmulator](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md)** のドライバレス仮想 COM モード（例: `COM20`）が稼働中の場合、「通信ポート」タブの `ポート` 一覧へ自動表示されます。
 * 実機シリアル機器がない環境でも、SCPI 計測器プリセットや自動応答ルール・異常注入（遅延／無応答／分割等）と組み合わせて `Com_*` シーケンスを検証できます。

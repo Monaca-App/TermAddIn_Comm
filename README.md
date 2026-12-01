@@ -49,11 +49,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「通信ポート」タブ** が表示されます。
 
-![TermAddIn_Comm 通信設定画面](./Manual/Comm/images/term_properties_comm.svg)
+![TermAddIn_Comm 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/Comm/images/term_properties_comm.svg)
 
 * **ポート / 通信速度 / 接続設定**: 物理 COM ポートや稼働中の `c2c` / `TermEmulator` 仮想 COM ポート（自動列挙）を選択し、ボーレート（`1200`〜`460800` bps）、データビット、パリティ、ストップビットを設定します。
 * **応答待ち時間 / エコー / フロー制御**: `Com_WaitPrompt` 待機秒数スライダー（`0`〜`20` 秒＋`自動調整` チェック）、ローカルエコー（`なし` / `あり`）、およびフロー制御（`なし` / `Xon/Xoff` / `RTS` / `Xon/RTS`）を切り替えます。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Comm アドイン取扱説明書](./Manual/Comm/Comm取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Comm アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Comm取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（全 6 コマンド）
@@ -62,12 +62,12 @@ TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Com_Open`** | `Com_Open, "[PortName]", "[BaudRate]", "[Parity]", "[DataBits]", "[StopBits]"` *(全引数省略可・最大 5 引数)* | 設定された COM ポートをオープンし非同期受信監視を開始（引数指定時は個別条件でオーバーライド） | [詳細説明](./Manual/Comm/Com_Open.Md) |
-| **`Com_Close`** | `Com_Close` | オープン中の COM ポートを安全に切断・リソース解放 | [詳細説明](./Manual/Comm/Com_Close.Md) |
-| **`Com_Mode`** | `Com_Mode, "[設定値]", "[フロー]", "[デリミタ]", "[モード]", "[エコー]"` | 通信条件（ボーレート・パリティ等）・送受信モード・ローカルエコーの動的変更 | [詳細説明](./Manual/Comm/Com_Mode.Md) |
-| **`Com_Send`** | `Com_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](./Manual/Comm/Com_Send.Md) |
-| **`Com_SendFile`** | `Com_SendFile, "<ファイルパス>", "[WaitPromptMode: WaitPrompt / NoWait]", "[ClearError]"` | 外部テキストファイルを読み込み行単位で順次送信 | [詳細説明](./Manual/Comm/Com_SendFile.Md) |
-| **`Com_WaitPrompt`** | `Com_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](./Manual/Comm/Com_WaitPrompt.Md) |
+| **`Com_Open`** | `Com_Open, "[PortName]", "[BaudRate]", "[Parity]", "[DataBits]", "[StopBits]"` *(全引数省略可・最大 5 引数)* | 設定された COM ポートをオープンし非同期受信監視を開始（引数指定時は個別条件でオーバーライド） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_Open.Md) |
+| **`Com_Close`** | `Com_Close` | オープン中の COM ポートを安全に切断・リソース解放 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_Close.Md) |
+| **`Com_Mode`** | `Com_Mode, "[設定値]", "[フロー]", "[デリミタ]", "[モード]", "[エコー]"` | 通信条件（ボーレート・パリティ等）・送受信モード・ローカルエコーの動的変更 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_Mode.Md) |
+| **`Com_Send`** | `Com_Send, "[送信文字列/ファイルパス]", "[モード]", "[改行/エラー格納先]"` | コマンド電文または外部ファイルの送信 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_Send.Md) |
+| **`Com_SendFile`** | `Com_SendFile, "<ファイルパス>", "[WaitPromptMode: WaitPrompt / NoWait]", "[ClearError]"` | 外部テキストファイルを読み込み行単位で順次送信 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_SendFile.Md) |
+| **`Com_WaitPrompt`** | `Com_WaitPrompt, "[プロンプト]", "[タイムアウトms]", "[タイムアウト時ジャンプ先]"` | 応答プロンプト文字列の受信待機および分岐処理 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Comm/Com_WaitPrompt.Md) |
 
 ---
 
