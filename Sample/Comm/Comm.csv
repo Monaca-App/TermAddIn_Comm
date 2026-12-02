@@ -50,15 +50,31 @@ COMMAND, "COM_MEAS_READ", "RESULT_DATA"
 ,PARAM, TIMEOUT_MS, Text, "待機タイムアウト(ms)", "5000"
 ,PARAM, ECHO_SKIP, List, "エコー行スキップ数", "1", "0", "2"
 ,PARAM, TARGET_LINE, Text, "抽出対象行番号", "1"
+,PARAM, COUNT, List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
 ,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
+,PARAM, TS_PREFIX, Work, "タイムスタンプ抽出", ""
+,PARAM, RAW_VAL, Work, "応答行ワーク", ""
 ,PARAM, RESULT_DATA, Range, "測定データ結果", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
-,SEQUENCE, 20, Com_Send, "$QUERY_CMD$"
+,SEQUENCE, 6, Param_Set, "COM_MEAS_READ", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Com_Send, "$QUERY_CMD$"
 ,SEQUENCE, 30, Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #RETRY_MEAS#
 ,SEQUENCE, #PARSE_DATA#, Judge, GT, "$ECHO_SKIP$", "0", #EXTRACT_LINE#
 ,SEQUENCE, 50, Skip_Line, "$ECHO_SKIP$"
-,SEQUENCE, #EXTRACT_LINE#, Get_Line, "RESULT_DATA", "$TARGET_LINE$"
-,SEQUENCE, 70, Time_Stamp, false
+,SEQUENCE, #EXTRACT_LINE#, Judge, EQU, "$TIMESTAMP_EN$", "true", #EXTRACT_NO_TS#
+,SEQUENCE, 65, Set_Data, "TS_PREFIX", "[ %s %s ] ", "%s, %s"
+,SEQUENCE, 66, Get_Line, "RAW_VAL", "$TARGET_LINE$"
+,SEQUENCE, 67, Set_Data, "RESULT_DATA", "$TS_PREFIX$, $RAW_VAL$"
+,SEQUENCE, 68, Jump, #CHECK_COUNT#
+,SEQUENCE, #EXTRACT_NO_TS#, Get_Line, "RAW_VAL", "$TARGET_LINE$"
+,SEQUENCE, 72, Set_Data, "RESULT_DATA", "$RAW_VAL$"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "COM_MEAS_READ", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #END_MEAS#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #LOOP_START#
+,SEQUENCE, #END_MEAS#, Time_Stamp, false
 ,SEQUENCE, 80, Exit
 ,SEQUENCE, #RETRY_MEAS#, Com_Send, "$QUERY_CMD$"
 ,SEQUENCE, 100, Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #TIMEOUT_ERR#

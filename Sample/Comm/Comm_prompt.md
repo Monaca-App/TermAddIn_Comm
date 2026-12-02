@@ -125,7 +125,7 @@
   9. ステップ `#ERR_EXIT#`: `Exit`
 
 ### ③ 測定値読み出し・エコー除去抽出：`COMMAND, "COM_MEAS_READ", "RESULT_DATA"`
-* **目的**: タイムスタンプ付加モード（`TIMESTAMP_EN`：`false` / `true`）を設定した上で測定要求コマンド（既定 `"MEAS?"`）を送信し、応答プロンプト受信後にエコーバック行のスキップ（`ECHO_SKIP` が 1 以上の場合のみ `Skip_Line` 実行）および指定行抽出（`Get_Line`）を行って結果セル（`RESULT_DATA`）へ出力する。初回タイムアウト時は 1 回再送し、再タイムアウト時は `"ERROR_TIMEOUT"` を格納し、終了時に `Time_Stamp, false` で復帰する。
+* **目的**: タイムスタンプ付加モード（`TIMESTAMP_EN`：`false` / `true`）を設定した上で測定要求コマンド（既定 `"MEAS?"`）を送信し、応答プロンプト受信後にエコーバック行のスキップ（`ECHO_SKIP` が 1 以上の場合のみ `Skip_Line` 実行）および指定行抽出（`Get_Line`）を行って結果セル（`RESULT_DATA`）へ出力する（`TIMESTAMP_EN = true` 時は `_recBuf` のタイムスタンプを `Set_Data` で `"%s, %s"` へ抽出＋`Get_Line` 応答行を結合し、他拡張と同じ「日付, 時刻, 値」の 3 列形式で出力する）。初回タイムアウト時は 1 回再送し、再タイムアウト時は `"ERROR_TIMEOUT"` を格納し、終了時に `Time_Stamp, false` で復帰する。
 * **パラメータ定義**:
   * `QUERY_CMD` (`Text`, `"測定要求コマンド"`, `"MEAS?"`)
   * `PROMPT_STR` (`Text`, `"応答プロンプト"`, `">"`)
@@ -133,6 +133,8 @@
   * `ECHO_SKIP` (`List`, `"エコー行スキップ数"`, `"1"`, `"0"`, `"2"`)
   * `TARGET_LINE` (`Text`, `"抽出対象行番号"`, `"1"`)
   * `TIMESTAMP_EN` (`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`)
+  * `TS_PREFIX` (`Work`, `"タイムスタンプ抽出"`, `""`)
+  * `RAW_VAL` (`Work`, `"応答行ワーク"`, `""`)
   * `RESULT_DATA` (`Range`, `"測定データ結果"`, `""`)
 * **シーケンス手順**:
   1. ステップ 10: `Time_Stamp, $TIMESTAMP_EN$`
@@ -140,9 +142,14 @@
   3. ステップ 30: `Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #RETRY_MEAS#`
   4. ステップ `#PARSE_DATA#`: `Judge, GT, "$ECHO_SKIP$", "0", #EXTRACT_LINE#`
   5. ステップ 50: `Skip_Line, "$ECHO_SKIP$"`
-  6. ステップ `#EXTRACT_LINE#`: `Get_Line, "RESULT_DATA", "$TARGET_LINE$"`
-  7. ステップ 70: `Time_Stamp, false`
-  8. ステップ 80: `Exit`
+  6. ステップ `#EXTRACT_LINE#`: `Judge, EQU, "$TIMESTAMP_EN$", "true", #EXTRACT_NO_TS#`
+  7. ステップ 65: `Set_Data, "TS_PREFIX", "[ %s %s ] ", "%s, %s"`
+  8. ステップ 66: `Get_Line, "RAW_VAL", "$TARGET_LINE$"`
+  9. ステップ 67: `Set_Data, "RESULT_DATA", "$TS_PREFIX$, $RAW_VAL$"`
+  10. ステップ 68: `Jump, #END_MEAS#`
+  11. ステップ `#EXTRACT_NO_TS#`: `Get_Line, "RESULT_DATA", "$TARGET_LINE$"`
+  12. ステップ `#END_MEAS#`: `Time_Stamp, false`
+  13. ステップ 80: `Exit`
   9. ステップ `#RETRY_MEAS#`: `Com_Send, "$QUERY_CMD$"`
   10. ステップ 100: `Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #TIMEOUT_ERR#`
   11. ステップ 110: `Jump, #PARSE_DATA#`
@@ -219,3 +226,4 @@
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
 * **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
+* **複数回サンプリング標準対応（`COUNT` / `INTERVAL`）**: 各測定・読出コマンドには `COUNT`（`List`, `"取得回数"`, `"1"`, `"5"`, `"10"`, `"20"`, `"50"`, `"100"`）、`INTERVAL`（`List`, `"サンプリング周期(ms)"`, `"100"`, `"50"`, `"200"`, `"500"`, `"1000"`, `"2000"`）、および `LOOP_CNT`（`Work`, `"ループカウンタ"`, `"0"`）を定義し、`Param_Set` / `Param_Add` / `Judge LT` / `Wait` / `Jump` ループで `Set_Data` 経由により `Range` 型結果セルへ複数行縦蓄積すること。
