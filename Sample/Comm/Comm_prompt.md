@@ -49,7 +49,7 @@
      * **フロー制御 (`FLOW_CTRL`)**: ハンドシェイク方式（`List`, 初期値 `""`, 追加選択肢 `"NONE"`, `"RTSCTS"`, `"XONXOFF"`）
      * **送信改行コード (`TX_DELIM`)**: 送信終端デリミタ（`List`, 初期値 `"TXCRLF"`, 追加選択肢 `"TXCR"`, `"NON"`）
      * **受信データモード (`DATA_MODE`)**: 受信バッファ解釈モード（`List`, 初期値 `"ASCII"`, 追加選択肢 `"BIN"`）
-     * **エコー (`ECHO`)**: 送信ローカルエコー表示（`List`, 初期値 `"ON"`, 追加選択肢 `"OFF"`）
+     * **エコー (`ECHO`)**: 送信ローカルエコー表示（`List`, 初期値 `"OFF"`, 追加選択肢 `"ON"` ※対向機器側がキャラクタ単位リモートエコーを返す構成のため既定 `"OFF"` とし二重エコーを防止）
    * `Com_Mode` の第 1 引数は `"$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$"` のように二重引用符で囲んで動的置換連結してください。
 
 3. **行頭判定と「第2フィールド」の鉄則**
@@ -99,7 +99,7 @@
   * `FLOW_CTRL` (`List`, `"フロー制御"`, `""`, `"NONE"`, `"RTSCTS"`, `"XONXOFF"`)
   * `TX_DELIM` (`List`, `"送信改行コード"`, `"TXCRLF"`, `"TXCR"`, `"NON"`)
   * `DATA_MODE` (`List`, `"受信データモード"`, `"ASCII"`, `"BIN"`)
-  * `ECHO` (`List`, `"エコー"`, `"ON"`, `"OFF"`)
+  * `ECHO` (`List`, `"エコー"`, `"OFF"`, `"ON"`)
 * **シーケンス手順**:
   1. ステップ 10: `Com_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "$TX_DELIM$", "$DATA_MODE$", "$ECHO$"`
   2. ステップ 20: `Com_Open, "$PORT_NAME$"`

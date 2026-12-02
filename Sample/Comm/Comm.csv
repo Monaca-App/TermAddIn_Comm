@@ -17,7 +17,7 @@ COMMAND, "COM_PORT_OPEN"
 ,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
 ,PARAM, TX_DELIM, List, "送信改行コード", "TXCRLF", "TXCR", "NON"
 ,PARAM, DATA_MODE, List, "受信データモード", "ASCII", "BIN"
-,PARAM, ECHO, List, "エコー", "ON", "OFF"
+,PARAM, ECHO, List, "エコー", "OFF", "ON"
 ,SEQUENCE, 10, Com_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "$TX_DELIM$", "$DATA_MODE$", "$ECHO$"
 ,SEQUENCE, 20, Com_Open, "$PORT_NAME$"
 ,SEQUENCE, 30, Exit
