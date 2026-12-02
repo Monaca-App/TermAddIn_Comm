@@ -56,6 +56,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **RS-232C** を選択�
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Comm アドイン取扱説明書](./Manual/Comm/Comm取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（全 6 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
@@ -104,7 +105,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **RS-232C** を選択�
 1. **Microsoft Excel** および **Term** をすべて終了します。
 2. ダウンロードした **`TermAddIn_Comm_Setup.zip`** を展開し、 **`TermAnalysis.Comm/`** フォルダ内の **`setup.exe`** （または **`TermAnalysis.Comm.Setup.msi`** ）を実行します。
    * ※ 管理者権限（UAC 承認）が必要です。
-   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\Comm\` へ導入されます。
+   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\General\Comm\` へ導入されます。
 3. インストール完了後、Excel（または `Term.exe`）を起動し、メイン画面の **`[通信モード]`** メニューから **`RS-232C`** が選択できることを確認します。
 
 ### アンインストール手順
@@ -134,7 +135,7 @@ Excel シート上での典型的なシリアル通信・対話シーケンス�
 ```
 
 ### 同梱サンプルマクロ・実行用ブック・シミュレータ設定・AI自動生成プロンプト集
-COM ポートシリアル通信の全 6 コマンド（通信条件設定・プロンプト同期・エコー除去測定値抽出・任意コマンド送受信・外部設定ファイル一括送信・切断）に対応した動作確認用サンプル一式（計 5 ファイル）が **`Sample/Comm/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\Comm\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+COM ポートシリアル通信の全 6 コマンド（通信条件設定・プロンプト同期・エコー除去測定値抽出・任意コマンド送受信・外部設定ファイル一括送信・切断）に対応した動作確認用サンプル一式（計 5 ファイル）が **`Sample/Comm/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\General\Comm\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 * **[`Sample/Comm/Comm.csv`](./Sample/Comm/Comm.csv)**: COM ポート シリアル対話通信制御 汎用マクロスクリプトサンプル
 * **[`Sample/Comm/Comm.xlsx`](./Sample/Comm/Comm.xlsx)**: 動作確認用 Excel シーケンスワークブック（`使い方` ガイドシート・`Sheet1` 実行シート収録）

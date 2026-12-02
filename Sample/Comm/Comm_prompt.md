@@ -12,11 +12,11 @@
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（Comm 専用コマンドセットおよび共通基盤）**
-   * `Manual/Apr/TermAddIn/Comm/Com_Mode.Md`（UART 通信条件・フロー制御・送信デリミタ・受信データモード設定）
-   * `Manual/Apr/TermAddIn/Comm/Com_Open.Md` / `Manual/Apr/TermAddIn/Comm/Com_Close.Md`（COM ポート接続・切断）
-   * `Manual/Apr/TermAddIn/Comm/Com_Send.Md`（文字列電文送信・改行指定・エラー確認付き送信）
-   * `Manual/Apr/TermAddIn/Comm/Com_SendFile.Md`（外部テキストファイル一括送信）
-   * `Manual/Apr/TermAddIn/Comm/Com_WaitPrompt.Md`（応答プロンプト非同期待機・タイムアウト分岐）
+   * `Manual/Apr/TermAddIn/General/Comm/Com_Mode.Md`（UART 通信条件・フロー制御・送信デリミタ・受信データモード設定）
+   * `Manual/Apr/TermAddIn/General/Comm/Com_Open.Md` / `Manual/Apr/TermAddIn/General/Comm/Com_Close.Md`（COM ポート接続・切断）
+   * `Manual/Apr/TermAddIn/General/Comm/Com_Send.Md`（文字列電文送信・改行指定・エラー確認付き送信）
+   * `Manual/Apr/TermAddIn/General/Comm/Com_SendFile.Md`（外部テキストファイル一括送信）
+   * `Manual/Apr/TermAddIn/General/Comm/Com_WaitPrompt.Md`（応答プロンプト非同期待機・タイムアウト分岐）
    * `Manual/Apr/Core/Work/Time_Stamp.Md` / `Manual/Apr/Core/Work/Skip_Line.Md` / `Manual/Apr/Core/Work/Get_Line.Md` / `Manual/Apr/Core/Work/Set_Data.Md`（タイムスタンプ制御・エコー行スキップ・行抽出・受信バッファ吸出）
    * `Manual/Apr/Core/Sequence/Judge.Md` / `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Param/Exit.Md`（比較判定・ジャンプ・終了制御）
 3. **対象通信仕様（実機エンジン `TermAnalysis.Comm` ランタイム引数規約）**
