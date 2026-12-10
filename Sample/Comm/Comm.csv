@@ -18,6 +18,7 @@ COMMAND, "COM_PORT_OPEN"
 ,PARAM, TX_DELIM, List, "送信改行コード", "TXCRLF", "TXCR", "NON"
 ,PARAM, DATA_MODE, List, "受信データモード", "ASCII", "BIN"
 ,PARAM, ECHO, List, "エコー", "OFF", "ON"
+
 ,SEQUENCE, 10, Com_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "$TX_DELIM$", "$DATA_MODE$", "$ECHO$"
 ,SEQUENCE, 20, Com_Open, "$PORT_NAME$"
 ,SEQUENCE, 30, Exit
@@ -31,6 +32,7 @@ COMMAND, "COM_DEV_INIT", ON
 ,PARAM, TIMEOUT_MS, Text, "待機タイムアウト(ms)", "5000"
 ,PARAM, WAKE_CMD, Text, "再同期送出コマンド", ""
 ,PARAM, ERR_STATUS, Work, "通信エラー状態", ""
+
 ,SEQUENCE, 10, Com_Send, "$INIT_CMD$"
 ,SEQUENCE, 20, Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #RETRY_INIT#
 ,SEQUENCE, 30, Set_Data, "ERR_STATUS", "COM_ERR_FLG"
@@ -57,6 +59,7 @@ COMMAND, "COM_MEAS_READ", "RESULT_DATA"
 ,PARAM, RAW_VAL, Work, "応答行ワーク", ""
 ,PARAM, RESULT_DATA, Range, "測定データ結果", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "COM_MEAS_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Com_Send, "$QUERY_CMD$"
@@ -92,6 +95,7 @@ COMMAND, "COM_CMD_SEND", "RESULT_DATA"
 ,PARAM, PROMPT_STR, Text, "応答プロンプト", ">"
 ,PARAM, TIMEOUT_MS, Text, "待機タイムアウト(ms)", "5000"
 ,PARAM, RESULT_DATA, Range, "応答テキスト結果", ""
+
 ,SEQUENCE, 10, Com_Send, "$SEND_TEXT$", "$LINE_END$"
 ,SEQUENCE, 20, Com_WaitPrompt, "$PROMPT_STR$", "$TIMEOUT_MS$", #CMD_TIMEOUT#
 ,SEQUENCE, 30, Set_Data, "RESULT_DATA"
@@ -109,6 +113,7 @@ COMMAND, "COM_BATCH_SEND"
 ,PARAM, END_PROMPT, Text, "完了確認プロンプト", ">"
 ,PARAM, TIMEOUT_MS, Text, "待機タイムアウト(ms)", "10000"
 ,PARAM, ERR_STATUS, Work, "通信エラー状態", ""
+
 ,SEQUENCE, 10, Com_SendFile, "$FILE_PATH$", "$WAIT_MODE$", "$CLEAR_ERR$"
 ,SEQUENCE, 20, Com_WaitPrompt, "$END_PROMPT$", "$TIMEOUT_MS$", #BATCH_END#
 ,SEQUENCE, 30, Set_Data, "ERR_STATUS", "COM_ERR_FLG"
